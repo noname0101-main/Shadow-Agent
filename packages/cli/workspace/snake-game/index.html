@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Spil</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #111;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+        
+        .game-container {
+            text-align: center;
+        }
+        
+        #score {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #6366f1;
+        }
+        
+        canvas {
+            border: 3px solid #6366f1;
+            border-radius: 10px;
+            background: #000;
+        }
+        
+        .controls {
+            margin-top: 20px;
+            color: #888;
+        }
+        
+        .game-over {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            display: none;
+        }
+        
+        .restart-btn {
+            background: #6366f1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+        
+        .restart-btn:hover {
+            background: #4f46e5;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div id="score">Score: 0</div>
+        <canvas id="gameCanvas" width="400" height="400"></canvas>
+        <div class="controls">
+            Brug piltasterne til at styre slangen
+        </div>
+    </div>
+    
+    <div id="gameOver" class="game-over">
+        <h2>Spil slut!</h2>
+        <p>Din score: <span id="finalScore">0</span></p>
+        <button id="restartBtn" class="restart-btn">Spil igen</button>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>

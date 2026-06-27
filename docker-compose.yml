@@ -1,0 +1,28 @@
+services:
+  shadow-agent:
+    build: .
+    container_name: shadow-agent
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      PORT: "3000"
+      HOSTNAME: "0.0.0.0"
+      NODE_ENV: production
+      SHADOW_WORKSPACE: /app/workspace
+      SHADOW_PROJECT_ROOT: /app
+    volumes:
+      - shadow-workspace:/app/workspace
+      - shadow-data:/root/.shadow-agent
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  shadow-workspace:
+  shadow-data:

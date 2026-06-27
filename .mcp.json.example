@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "name": "Filesystem",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "./workspace"]
+    },
+    "fetch": {
+      "name": "Web Fetch",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-fetch"]
+    }
+  }
+}
